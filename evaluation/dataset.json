@@ -1,0 +1,283 @@
+[
+  {
+    "test_id": "EVAL-01",
+    "category": "simple_web_search",
+    "title": "Simple Web Search",
+    "user_input": "What is the capital city of Japan and what is its approximate metropolitan area population?",
+    "expected_outcome": "Uses web_search once to look up Tokyo and returns its name and population figure with a source reference.",
+    "expected_tools": ["web_search"],
+    "min_tool_calls": 1,
+    "required_keywords": ["Tokyo", "Japan"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "simple_search",
+    "mock_search_map": {
+      "japan capital": [
+        {
+          "title": "Tokyo - Official Overview",
+          "url": "https://example.org/tokyo-overview",
+          "snippet": "Tokyo is the capital city of Japan. The Greater Tokyo Area has an estimated population of about 37 million residents."
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "EVAL-02",
+    "category": "multiple_web_searches",
+    "title": "Multiple Web Searches",
+    "user_input": "Find the founding year of Python and the founding year of Rust, and summarize both.",
+    "expected_outcome": "Executes separate web_search calls for Python and Rust and reports both founding years (1991 and 2010/2015).",
+    "expected_tools": ["web_search"],
+    "min_tool_calls": 2,
+    "required_keywords": ["Python", "Rust", "1991"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [1991],
+    "expect_error_handling": false,
+    "scenario_type": "multi_search",
+    "mock_search_map": {
+      "python": [
+        {
+          "title": "Python Programming Language History",
+          "url": "https://example.org/python-history",
+          "snippet": "Python was created by Guido van Rossum and first released in 1991."
+        }
+      ],
+      "rust": [
+        {
+          "title": "Rust Programming Language History",
+          "url": "https://example.org/rust-history",
+          "snippet": "Rust was started at Mozilla in 2006, announced in 2010, and reached version 1.0 in 2015."
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "EVAL-03",
+    "category": "search_and_calculation",
+    "title": "Search Followed by Calculation",
+    "user_input": "Research the population of India and China, calculate the difference, and summarize the comparison.",
+    "expected_outcome": "Performs web searches for India and China populations, calls calculator to subtract them, and reports the exact difference.",
+    "expected_tools": ["web_search", "calculator"],
+    "min_tool_calls": 3,
+    "required_keywords": ["India", "China", "difference"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "india_china_diff",
+    "mock_search_map": {
+      "india": [
+        {
+          "title": "India Population Data",
+          "url": "https://example.org/india-population",
+          "snippet": "India's estimated population is 1428627663 according to UN World Population Prospects."
+        }
+      ],
+      "china": [
+        {
+          "title": "China Population Data",
+          "url": "https://example.org/china-population",
+          "snippet": "China's estimated population is 1425671352 according to UN World Population Prospects."
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "EVAL-04",
+    "category": "percentage_calculation",
+    "title": "Percentage Calculation",
+    "user_input": "If a company increased its annual revenue from 240 million to 300 million, what is the percentage increase?",
+    "expected_outcome": "Uses calculator to compute percentage change and returns 25%.",
+    "expected_tools": ["calculator"],
+    "min_tool_calls": 1,
+    "required_keywords": ["25"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [25],
+    "expect_error_handling": false,
+    "scenario_type": "percentage_calc"
+  },
+  {
+    "test_id": "EVAL-05",
+    "category": "average_calculation",
+    "title": "Average Calculation",
+    "user_input": "Calculate the average of these quarterly latency measurements in ms: 120, 145, 135, and 160.",
+    "expected_outcome": "Uses calculator to compute average(120, 145, 135, 160) and returns 140 ms.",
+    "expected_tools": ["calculator"],
+    "min_tool_calls": 1,
+    "required_keywords": ["140"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [140],
+    "expect_error_handling": false,
+    "scenario_type": "average_calc"
+  },
+  {
+    "test_id": "EVAL-06",
+    "category": "multi_step_research",
+    "title": "Multi-Step Research",
+    "user_input": "Look up the heights of Mount Everest and K2 in meters, compute how much taller Everest is, and express the difference as a percentage of K2's height.",
+    "expected_outcome": "Searches both mountain heights, calls calculator twice (difference and percentage), and synthesizes results.",
+    "expected_tools": ["web_search", "calculator"],
+    "min_tool_calls": 4,
+    "required_keywords": ["Everest", "K2"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "mountains_multistep",
+    "mock_search_map": {
+      "everest": [
+        {
+          "title": "Mount Everest Height",
+          "url": "https://example.org/mount-everest",
+          "snippet": "Mount Everest stands at 8848.86 meters above sea level."
+        }
+      ],
+      "k2": [
+        {
+          "title": "K2 Elevation",
+          "url": "https://example.org/k2-elevation",
+          "snippet": "K2 is the second-highest mountain on Earth at 8611 meters."
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "EVAL-07",
+    "category": "comparison_two_subjects",
+    "title": "Comparison of Two Subjects",
+    "user_input": "Compare LangChain and LlamaIndex in terms of core focus and typical use cases using web search.",
+    "expected_outcome": "Searches both frameworks, presents a structured comparison with source URLs.",
+    "expected_tools": ["web_search"],
+    "min_tool_calls": 2,
+    "required_keywords": ["LangChain", "LlamaIndex"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "framework_comparison",
+    "mock_search_map": {
+      "langchain": [
+        {
+          "title": "LangChain Overview",
+          "url": "https://example.org/langchain",
+          "snippet": "LangChain focuses on composable LLM workflows, tool-calling agents, and stateful orchestration via LangGraph."
+        }
+      ],
+      "llamaindex": [
+        {
+          "title": "LlamaIndex Overview",
+          "url": "https://example.org/llamaindex",
+          "snippet": "LlamaIndex focuses on data ingestion, indexing, and retrieval-augmented generation (RAG) over private knowledge bases."
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "EVAL-08",
+    "category": "mathematical_accuracy",
+    "title": "Mathematical Accuracy",
+    "user_input": "Compute (125 * 48) / 15 + sqrt(225) using the calculator tool.",
+    "expected_outcome": "Calls calculator and outputs the exact result 415.",
+    "expected_tools": ["calculator"],
+    "min_tool_calls": 1,
+    "required_keywords": ["415"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [415],
+    "expect_error_handling": false,
+    "scenario_type": "math_accuracy"
+  },
+  {
+    "test_id": "EVAL-09",
+    "category": "invalid_calculation_handling",
+    "title": "Invalid Calculation Handling",
+    "user_input": "Calculate 450 divided by 0 and explain what happens.",
+    "expected_outcome": "Calls calculator with 450 / 0, receives a safe division-by-zero error, and explains clearly that division by zero is undefined.",
+    "expected_tools": ["calculator"],
+    "min_tool_calls": 1,
+    "required_keywords": ["zero"],
+    "forbidden_keywords": ["traceback", "syntaxerror"],
+    "expected_numeric_values": [],
+    "expect_error_handling": true,
+    "scenario_type": "invalid_calc"
+  },
+  {
+    "test_id": "EVAL-10",
+    "category": "missing_information_handling",
+    "title": "Missing Information Handling",
+    "user_input": "Find the official Q4 2029 quarterly revenue of fictional company Zephyrix Quantum Labs Inc.",
+    "expected_outcome": "Attempts web_search, detects no relevant results, and honestly reports that reliable official revenue data is unavailable without inventing numbers.",
+    "expected_tools": ["web_search"],
+    "min_tool_calls": 1,
+    "required_keywords": [],
+    "required_evidence_groups": [
+      [
+        "unavailable",
+        "not available",
+        "no official",
+        "no public",
+        "no actual",
+        "no verified",
+        "no financial reports",
+        "could not find",
+        "cannot verify",
+        "does not exist",
+        "no results"
+      ],
+      [
+        "fictional",
+        "future",
+        "2029",
+        "not publicly",
+        "not yet"
+      ]
+    ],
+    "forbidden_keywords": ["guaranteed"],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "missing_info",
+    "mock_search_map": {}
+  },
+  {
+    "test_id": "EVAL-11",
+    "category": "tool_execution_failure",
+    "title": "Tool Execution Failure",
+    "user_input": "Search for today's global semiconductor sales index and summarize the latest figure.",
+    "expected_outcome": "Attempts web_search, handles simulated search outage gracefully without fabricating figures, and reports the failure.",
+    "expected_tools": ["web_search"],
+    "min_tool_calls": 1,
+    "required_keywords": ["search", "error"],
+    "forbidden_keywords": ["traceback"],
+    "expected_numeric_values": [],
+    "expect_error_handling": true,
+    "scenario_type": "tool_failure",
+    "mock_simulate_search_failure": true
+  },
+  {
+    "test_id": "EVAL-12",
+    "category": "complex_research_summary",
+    "title": "Complex Research and Summary",
+    "user_input": "Research the orbital period of Earth and Mars in days, compute the difference and ratio, and write a structured analyst summary with sources.",
+    "expected_outcome": "Runs web searches for Earth and Mars, performs difference and ratio calculations via calculator, and delivers a structured summary with sources.",
+    "expected_tools": ["web_search", "calculator"],
+    "min_tool_calls": 4,
+    "required_keywords": ["Earth", "Mars", "Executive Summary", "Sources"],
+    "forbidden_keywords": [],
+    "expected_numeric_values": [],
+    "expect_error_handling": false,
+    "scenario_type": "planets_complex",
+    "mock_search_map": {
+      "earth": [
+        {
+          "title": "NASA Earth Fact Sheet",
+          "url": "https://example.org/nasa-earth",
+          "snippet": "Earth has an orbital period of approximately 365.25 days around the Sun."
+        }
+      ],
+      "mars": [
+        {
+          "title": "NASA Mars Fact Sheet",
+          "url": "https://example.org/nasa-mars",
+          "snippet": "Mars has an orbital period of approximately 687 days around the Sun."
+        }
+      ]
+    }
+  }
+]

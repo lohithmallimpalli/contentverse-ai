@@ -1,0 +1,44 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Temporary media uploads / audio outputs
+tmp/
+uploads/
+*.tmp
+*.mp3
+*.wav
+
+# Runtime logs (keep directory via .gitkeep)
+logs/*.jsonl
+logs/*.log
+
+# Evaluation runtime outputs (keep directory via .gitkeep)
+evaluation/results/*.json
+evaluation/results/*.md
+
+# IDE / OS files
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db

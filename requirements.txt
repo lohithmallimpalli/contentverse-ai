@@ -1,0 +1,26 @@
+# Core AI & Agent Orchestration (Gemini 3.5 thought_signature compatible)
+langchain>=1.0.0,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+langchain-google-genai>=4.0.0,<5.0.0
+langgraph>=1.0.0,<2.0.0
+
+# Search Providers
+ddgs>=9.0.0,<10.0.0
+duckduckgo-search>=7.5.0,<9.0.0
+tavily-python>=0.5.0,<1.0.0
+
+# Multi-Modal Vision & Voice AI (Streamlit Cloud compatible — no ffmpeg/PortAudio)
+pillow>=10.4.0,<13.0.0
+gTTS>=2.5.3,<3.0.0
+
+# Web UI & Visualization
+streamlit>=1.43.0,<2.0.0
+pandas>=2.2.0,<3.0.0
+plotly>=6.0.0,<7.0.0
+
+# Data Validation & Config
+pydantic>=2.10.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
